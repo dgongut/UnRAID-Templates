@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Torrent-Controller-Bot</Name>
+  <Repository>dgongut/torrent-controller-bot:latest</Repository>
+  <Registry>https://hub.docker.com/r/dgongut/torrent-controller-bot</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/dgongut/torrent-controller-bot/issues</Support>
+  <Project>https://github.com/dgongut/torrent-controller-bot</Project>
+  <Overview>Control your torrent client from Telegram: list with filters and search, add torrents by file, magnet link or URL choosing the download folder, pause, resume, verify, reannounce and delete, move torrents between folders, per-torrent and per-tracker ratio and speed limits, smart renaming of movies and series, choose which files to download, bulk actions, qBittorrent categories, completion and error notifications, and automatic moving when the download folder runs out of space. Supports Transmission, qBittorrent, Deluge and Synology Download Station, in Spanish and English.[br][br]IMPORTANT: mapping /config is required for persistent settings. Point TORRENT_CLIENT_HOST to the host or IP of your torrent client: on Unraid that is usually the server IP with the client's published WebUI port.</Overview>
+  <Category>Downloaders: Status:Stable</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/dgongut/UnRAID-Templates/main/Torrent-Controller-Bot/torrent-controller-bot.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/dgongut/UnRAID-Templates/main/images/torrent-controller-bot-icon.png</Icon>
+  <ExtraParams>--tty</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled>1797842894</DateInstalled>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="TELEGRAM_TOKEN" Target="TELEGRAM_TOKEN" Default="" Mode="" Description="Token of your Telegram bot, created with BotFather" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="TELEGRAM_ADMIN" Target="TELEGRAM_ADMIN" Default="" Mode="" Description="Your Telegram user ID (admin). Comma-separated list for several admins" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="TORRENT_CLIENT" Target="TORRENT_CLIENT" Default="transmission" Mode="" Description="Torrent client to control: transmission, qbittorrent, deluge or download_station (Synology). Default: transmission" Type="Variable" Display="always" Required="false" Mask="false">transmission</Config>
+  <Config Name="TORRENT_CLIENT_HOST" Target="TORRENT_CLIENT_HOST" Default="" Mode="" Description="Host or IP where your torrent client runs. On Unraid, use the server IP and the published WebUI port of the client container" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="TORRENT_CLIENT_PORT (DELETE IF NOT USED)" Target="TORRENT_CLIENT_PORT" Default="" Mode="" Description="Port of the torrent client. Defaults: 9091 Transmission, 8080 qBittorrent, 8112 Deluge WebUI, 5000/5001 Synology DSM (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="TORRENT_CLIENT_USER (DELETE IF NOT USED)" Target="TORRENT_CLIENT_USER" Default="" Mode="" Description="Torrent client username, if it has authentication (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="TORRENT_CLIENT_PASSWORD (DELETE IF NOT USED)" Target="TORRENT_CLIENT_PASSWORD" Default="" Mode="" Description="Torrent client password, if it has authentication (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="TORRENT_CLIENT_PROTOCOL (DELETE IF NOT USED)" Target="TORRENT_CLIENT_PROTOCOL" Default="" Mode="" Description="Connection protocol, http or https. Default: http (DELETE IF NOT USED)" Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
+  <Config Name="TORRENT_CLIENT_RPC_PATH (DELETE IF NOT USED)" Target="TORRENT_CLIENT_RPC_PATH" Default="" Mode="" Description="RPC path. Defaults: /transmission/rpc (Transmission) or /webapi (Synology) (DELETE IF NOT USED)" Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
+  <Config Name="LANGUAGE" Target="LANGUAGE" Default="ES" Mode="" Description="Language, ES or EN. Default: ES" Type="Variable" Display="always" Required="false" Mask="false">ES</Config>
+  <Config Name="TELEGRAM_GROUP (DELETE IF NOT USED)" Target="TELEGRAM_GROUP" Default="" Mode="" Description="Telegram group/supergroup chat ID where the bot will work instead of the private chat. The bot must be a group admin (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="TELEGRAM_THREAD (DELETE IF NOT USED)" Target="TELEGRAM_THREAD" Default="" Mode="" Description="Topic/thread ID inside a supergroup, to be used with TELEGRAM_GROUP (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/torrent-controller-bot" Mode="rw" Description="REQUIRED: persistent bot settings live here. Without this volume you lose them when the container is recreated" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/torrent-controller-bot</Config>
+</Container>
