@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>IntruBot</Name>
+  <Repository>dgongut/intrubot:latest</Repository>
+  <Registry>https://hub.docker.com/r/dgongut/intrubot</Registry>
+  <Network>host</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/dgongut/intrubot/issues</Support>
+  <Project>https://github.com/dgongut/intrubot</Project>
+  <Overview>Telegram bot that keeps an eye on the devices joining your network: it alerts you when a new device connects, with IP, MAC, manufacturer and hostname, identifies devices by MAC so DHCP changes are not mistaken for intruders, detects private/random MACs, and gives you a status panel, on-demand scans and a device list you can rename or forget from buttons. The first scan is silent, so it registers your network without spamming you. It can watch several networks or VLANs at once, in Spanish and English.[br][br]IMPORTANT: host networking is required, ARP scanning only works if the container sees the local network directly. Mapping /app/data is required to keep the known-devices list.</Overview>
+  <Category>Network:Management Security: Status:Stable</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/dgongut/UnRAID-Templates/main/IntruBot/intrubot.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/dgongut/UnRAID-Templates/main/images/intrubot-icon.png</Icon>
+  <ExtraParams></ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled>1797842894</DateInstalled>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="TELEGRAM_TOKEN" Target="TELEGRAM_TOKEN" Default="" Mode="" Description="Token of your Telegram bot, created with BotFather" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="TELEGRAM_ADMIN" Target="TELEGRAM_ADMIN" Default="" Mode="" Description="Your Telegram user ID (admin). Comma-separated list for several admins" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="IP_RANGE" Target="IP_RANGE" Default="192.168.1.0/24" Mode="" Description="Addresses to watch: ranges (192.168.1.1-192.168.1.254), CIDR networks (192.168.1.0/24) and single addresses, comma-separated. Max 65536 addresses. Not needed if you use NETWORKS instead" Type="Variable" Display="always" Required="true" Mask="false">192.168.1.0/24</Config>
+  <Config Name="NETWORKS (DELETE IF NOT USED)" Target="NETWORKS" Default="" Mode="" Description="Instead of IP_RANGE, to watch several networks or VLANs: name=range[@interface] entries separated by ; , e.g. Home=192.168.1.0/24; IoT=192.168.20.0/24@eth0.20. If both are set, NETWORKS wins (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="HOURS_BETWEEN_SCANS (DELETE IF NOT USED)" Target="HOURS_BETWEEN_SCANS" Default="" Mode="" Description="Hours between scans, decimals allowed (0.5 = 30 minutes). Minimum one minute. Default: 1 (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="NETWORK_INTERFACE (DELETE IF NOT USED)" Target="NETWORK_INTERFACE" Default="" Mode="" Description="Network interface to scan IP_RANGE through, e.g. eth0. Default: the one with the route to those addresses. With NETWORKS, use @interface per network (DELETE IF NOT USED)" Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
+  <Config Name="LANGUAGE" Target="LANGUAGE" Default="ES" Mode="" Description="Language, ES or EN. Default: ES" Type="Variable" Display="always" Required="false" Mask="false">ES</Config>
+  <Config Name="TELEGRAM_GROUP (DELETE IF NOT USED)" Target="TELEGRAM_GROUP" Default="" Mode="" Description="Telegram group/supergroup chat ID where the bot will work instead of the private chat. The bot must be a group admin (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="TELEGRAM_THREAD (DELETE IF NOT USED)" Target="TELEGRAM_THREAD" Default="" Mode="" Description="Topic/thread ID inside a supergroup, to be used with TELEGRAM_GROUP (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Data" Target="/app/data" Default="/mnt/user/appdata/intrubot" Mode="rw" Description="REQUIRED: known devices are stored here. Without this volume the list is lost when the container is recreated" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/intrubot</Config>
+</Container>
