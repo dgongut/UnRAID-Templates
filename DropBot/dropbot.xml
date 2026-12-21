@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>DropBot</Name>
+  <Repository>dgongut/dropbot:latest</Repository>
+  <Registry>https://hub.docker.com/r/dgongut/dropbot</Registry>
+  <Network>host</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/dgongut/dropbot/issues</Support>
+  <Project>https://github.com/dgongut/dropbot</Project>
+  <Overview>Telegram bot that downloads files straight to your server, each one to its folder: send it a file (video, audio, voice notes, photos, torrents, books) or a link from YouTube, Instagram, TikTok, Twitter/X and 1800+ other sites and it saves it on your Unraid, choosing quality, MP3/M4A audio with tags and cover, SponsorBlock and playlists. Browse, rename, delete, unzip and resend what is on the server with /manage, search with /find, and adjust everything from the chat itself with /settings, in Spanish and English.[br][br]IMPORTANT: mapping /config and /downloads is required, settings and downloads live there. Without them you lose everything when the container is recreated. You also need a Telegram API ID and hash from my.telegram.org, besides the BotFather token.[br][br]Optionally map a folder per file type (/video, /audio, /photo, /torrent, /ebook, /url_video, /url_audio) and each type will land in its own folder.</Overview>
+  <Category>Downloaders: Status:Stable</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/dgongut/UnRAID-Templates/main/DropBot/dropbot.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/dgongut/UnRAID-Templates/main/images/dropbot-icon.png</Icon>
+  <ExtraParams></ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled>1797842894</DateInstalled>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="TELEGRAM_TOKEN" Target="TELEGRAM_TOKEN" Default="" Mode="" Description="Token of your Telegram bot, created with BotFather" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="TELEGRAM_ADMIN" Target="TELEGRAM_ADMIN" Default="" Mode="" Description="Your Telegram user ID (admin). Comma-separated list for several admins" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="TELEGRAM_API_ID" Target="TELEGRAM_API_ID" Default="" Mode="" Description="Telegram API ID, obtained by creating your app at https://my.telegram.org" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="TELEGRAM_API_HASH" Target="TELEGRAM_API_HASH" Default="" Mode="" Description="Telegram API hash, obtained by creating your app at https://my.telegram.org" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="TELEMETRY (DELETE IF NOT USED)" Target="TELEMETRY" Default="" Mode="" Description="Set to false to turn anonymous usage statistics off without going through /settings (DELETE IF NOT USED)" Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/dropbot" Mode="rw" Description="REQUIRED: bot settings and session live here. Without this volume you lose them when the container is recreated" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/dropbot</Config>
+  <Config Name="Downloads" Target="/downloads" Default="/mnt/user/downloads" Mode="rw" Description="REQUIRED: general download folder. Everything lands here unless you map a folder per file type below" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/downloads</Config>
+  <Config Name="Video folder (DELETE IF NOT USED)" Target="/video" Default="" Mode="rw" Description="Videos will go to this folder instead of Downloads (DELETE IF NOT USED)" Type="Path" Display="advanced-hide" Required="false" Mask="false"/>
+  <Config Name="Audio folder (DELETE IF NOT USED)" Target="/audio" Default="" Mode="rw" Description="Audio files will go to this folder instead of Downloads (DELETE IF NOT USED)" Type="Path" Display="advanced-hide" Required="false" Mask="false"/>
+  <Config Name="Photo folder (DELETE IF NOT USED)" Target="/photo" Default="" Mode="rw" Description="Images will go to this folder instead of Downloads (DELETE IF NOT USED)" Type="Path" Display="advanced-hide" Required="false" Mask="false"/>
+  <Config Name="Torrent folder (DELETE IF NOT USED)" Target="/torrent" Default="" Mode="rw" Description=".torrent files will go to this folder instead of Downloads (DELETE IF NOT USED)" Type="Path" Display="advanced-hide" Required="false" Mask="false"/>
+  <Config Name="Ebook folder (DELETE IF NOT USED)" Target="/ebook" Default="" Mode="rw" Description="Ebooks will go to this folder instead of Downloads (DELETE IF NOT USED)" Type="Path" Display="advanced-hide" Required="false" Mask="false"/>
+  <Config Name="URL video folder (DELETE IF NOT USED)" Target="/url_video" Default="" Mode="rw" Description="Videos downloaded from links will go here. If not mapped, they go with the rest of the videos (DELETE IF NOT USED)" Type="Path" Display="advanced-hide" Required="false" Mask="false"/>
+  <Config Name="URL audio folder (DELETE IF NOT USED)" Target="/url_audio" Default="" Mode="rw" Description="Audio downloaded from links will go here. If not mapped, it goes with the rest of the audio (DELETE IF NOT USED)" Type="Path" Display="advanced-hide" Required="false" Mask="false"/>
+  <Config Name="yt-dlp cookies (DELETE IF NOT USED)" Target="/app/cookies" Default="" Mode="rw" Description="Folder containing cookies.txt for sites that require a logged-in session. Keep it writable so yt-dlp can renew the cookies (DELETE IF NOT USED)" Type="Path" Display="advanced-hide" Required="false" Mask="false"/>
+</Container>
