@@ -1,33 +1,34 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>Docker-Controller-Bot</Name>
-  <Repository>dgongut/docker-controller-bot</Repository>
+  <Repository>dgongut/docker-controller-bot:latest</Repository>
   <Registry>https://hub.docker.com/r/dgongut/docker-controller-bot</Registry>
-  <Network>bridge</Network>
+  <Network>host</Network>
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support/>
+  <Support>https://github.com/dgongut/docker-controller-bot/issues</Support>
   <Project>https://github.com/dgongut/docker-controller-bot</Project>
-  <Overview>Bot de Telegram: Lleva el control de tus contenedores docker desde un &#xFA;nico lugar.</Overview>
+  <Overview>Control all your Docker containers and Docker Compose projects from a single place: your Telegram. List, run, stop, restart, delete, logs, exec, check for updates and update containers, schedules and settings, all from the chat. Several Docker hosts from a single bot, over ssh://, tcp:// or TLS, added from the chat itself.[br][br]IMPORTANT: mapping a volume to /app/config is required, settings, schedules and the update cache live there. Without it you lose everything when the container is recreated.[br][br]Create your bot with BotFather, fill in TELEGRAM_TOKEN and TELEGRAM_ADMIN, and everything else is configured later from the chat itself with /settings.</Overview>
   <Category>Tools: Status:Stable</Category>
   <WebUI/>
   <TemplateURL/>
   <Icon>https://raw.githubusercontent.com/dgongut/UnRAID-Templates/main/images/docker-controller-bot-icon.png</Icon>
-  <ExtraParams>--tty</ExtraParams>
+  <ExtraParams/>
   <PostArgs/>
   <CPUset/>
   <DateInstalled>1707246871</DateInstalled>
   <DonateText/>
   <DonateLink/>
   <Requires/>
-  <Config Name="TELEGRAM_TOKEN" Target="TELEGRAM_TOKEN" Default="" Mode="" Description="This is the Telegram Token of the bot" Type="Variable" Display="always" Required="true" Mask="false"/>
-  <Config Name="TELEGRAM_ADMIN" Target="TELEGRAM_ADMIN" Default="" Mode="" Description="This is the Telegram Chat-ID of the admin user" Type="Variable" Display="always" Required="true" Mask="false"/>
-  <Config Name="TELEGRAM_GROUP (DELETE IF NOT USED)" Target="TELEGRAM_GROUP" Default="abc" Mode="" Description="This is the Telegram Chat-ID of the group (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
-  <Config Name="CONTAINER_NAME" Target="CONTAINER_NAME" Default="Docker-Controller-Bot" Mode="" Description="Put here the same name you give to the container" Type="Variable" Display="always" Required="true" Mask="false"/>
-  <Config Name="TELEGRAM_THREAD (DELETE IF NOT USED)" Target="TELEGRAM_THREAD" Default="1" Mode="" Description="This is the topic id of a supergroup (if it is). (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false">1</Config>
-  <Config Name="CHECK_UPDATE_EVERY_HOURS" Target="CHECK_UPDATE_EVERY_HOURS" Default="4" Mode="" Description="Delay time in hours between check updates" Type="Variable" Display="always" Required="false" Mask="false">4</Config>
-  <Config Name="CHECK_UPDATES" Target="CHECK_UPDATES" Default="0" Mode="" Description="Set to 1 if you want to check for updates." Type="Variable" Display="always" Required="false" Mask="false">0</Config>
-  <Config Name="docker.sock" Target="/var/run/docker.sock" Default="/var/run/docker.sock" Mode="rw" Description="This is needed" Type="Path" Display="advanced-hide" Required="true" Mask="false">/var/run/docker.sock</Config>
-  <Config Name="BUTTON_COLUMNS" Target="BUTTON_COLUMNS" Default="2" Mode="" Description="Number of button columns in Telegram messages" Type="Variable" Display="advanced-hide" Required="false" Mask="false">2</Config>
+  <Config Name="TELEGRAM_TOKEN" Target="TELEGRAM_TOKEN" Default="" Mode="" Description="Token of your Telegram bot, created with BotFather" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="TELEGRAM_ADMIN" Target="TELEGRAM_ADMIN" Default="" Mode="" Description="Your Telegram user ID (admin). Comma-separated list for several admins" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="TZ" Target="TZ" Default="Europe/Madrid" Mode="" Description="Time zone, e.g. Europe/Madrid" Type="Variable" Display="always" Required="false" Mask="false">Europe/Madrid</Config>
+  <Config Name="TELEGRAM_GROUP (DELETE IF NOT USED)" Target="TELEGRAM_GROUP" Default="" Mode="" Description="Telegram group/supergroup chat ID where the bot will work instead of the private chat (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="TELEGRAM_THREAD (DELETE IF NOT USED)" Target="TELEGRAM_THREAD" Default="" Mode="" Description="Topic/thread ID inside a supergroup, to be used with TELEGRAM_GROUP (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="TELEMETRY (DELETE IF NOT USED)" Target="TELEMETRY" Default="" Mode="" Description="Set to false to turn anonymous usage statistics off without going through /settings (DELETE IF NOT USED)" Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
+  <Config Name="Config" Target="/app/config" Default="/mnt/user/appdata/docker-controller-bot" Mode="rw" Description="REQUIRED: settings, schedules and the update cache live here. Without this volume you lose everything when the container is recreated" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/docker-controller-bot</Config>
+  <Config Name="docker.sock" Target="/var/run/docker.sock" Default="/var/run/docker.sock" Mode="rw" Description="Docker socket of this host. Do not change" Type="Path" Display="advanced-hide" Required="true" Mask="false">/var/run/docker.sock</Config>
+  <Config Name="SSH keys (DELETE IF NOT USED)" Target="/root/.ssh" Default="" Mode="ro" Description="Only if you are going to manage remote hosts over ssh:// : map the .ssh folder of the user you ran ssh-copy-id with, read-only (DELETE IF NOT USED)" Type="Path" Display="advanced-hide" Required="false" Mask="false"/>
+  <Config Name="Docker registry login (DELETE IF NOT USED)" Target="/root/.docker/config.json" Default="" Mode="ro" Description="Only if you need to log in to a private registry: map your ~/.docker/config.json here (DELETE IF NOT USED)" Type="Path" Display="advanced-hide" Required="false" Mask="false"/>
 </Container>
