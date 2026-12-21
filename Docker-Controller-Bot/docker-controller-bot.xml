@@ -13,7 +13,7 @@
   <Category>Tools: Status:Stable</Category>
   <WebUI/>
   <TemplateURL/>
-  <Icon>https://i.ibb.co/F5TLFdJ/Docker-Controller-Bot-icon.png</Icon>
+  <Icon>https://raw.githubusercontent.com/dgongut/UnRAID-Templates/main/images/docker-controller-bot-icon.png</Icon>
   <ExtraParams>--tty</ExtraParams>
   <PostArgs/>
   <CPUset/>
