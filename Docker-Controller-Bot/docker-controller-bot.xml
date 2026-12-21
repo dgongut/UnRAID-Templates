@@ -12,7 +12,7 @@
   <Overview>Control all your Docker containers and Docker Compose projects from a single place: your Telegram. List, run, stop, restart, delete, logs, exec, check for updates and update containers, schedules and settings, all from the chat. Several Docker hosts from a single bot, over ssh://, tcp:// or TLS, added from the chat itself.[br][br]IMPORTANT: mapping a volume to /app/config is required, settings, schedules and the update cache live there. Without it you lose everything when the container is recreated.[br][br]Create your bot with BotFather, fill in TELEGRAM_TOKEN and TELEGRAM_ADMIN, and everything else is configured later from the chat itself with /settings.</Overview>
   <Category>Tools: Status:Stable</Category>
   <WebUI/>
-  <TemplateURL/>
+  <TemplateURL>https://raw.githubusercontent.com/dgongut/UnRAID-Templates/main/Docker-Controller-Bot/docker-controller-bot.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/dgongut/UnRAID-Templates/main/images/docker-controller-bot-icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
