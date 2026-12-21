@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Media-NFS-Watcher</Name>
+  <Repository>dgongut/media-nfs-watcher:latest</Repository>
+  <Registry>https://hub.docker.com/r/dgongut/media-nfs-watcher</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/dgongut/media-nfs-watcher/issues</Support>
+  <Project>https://github.com/dgongut/media-nfs-watcher</Project>
+  <Overview>Make Plex, Jellyfin or Emby notice new media instantly when they read the library over NFS or SMB, where inotify does not work and automatic scanning does nothing. This tiny container runs on the machine that holds the disks, watches the library with inotify and asks the server API to scan only the folder that changed: partial scans, additions, deletions, moves and hardlinks, grouped events, queued retries if the server is down, and a healthcheck that tells you when it is not working and why. It only reads, so the library volume can be read-only.[br][br]IMPORTANT: map your media library (read-only) and make sure this container and the media server agree on its path. If Plex sees the library as /data and this container sees it as /media (the default container path below), set PREFIXES=/data=/media. Equivalences are SERVER_PATH=PATH_HERE separated by ; . Without PREFIXES, identical paths on both sides are assumed.</Overview>
+  <Category>MediaServer:Video MediaServer:Music Status:Stable</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/dgongut/UnRAID-Templates/main/Media-NFS-Watcher/media-nfs-watcher.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/dgongut/UnRAID-Templates/main/images/media-nfs-watcher-icon.png</Icon>
+  <ExtraParams></ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled>1797842894</DateInstalled>
+  <DonateText/>
+  <DonateLink/>
+  <Requires/>
+  <Config Name="SERVER" Target="SERVER" Default="plex" Mode="" Description="Media server to notify: plex, jellyfin or emby" Type="Variable" Display="always" Required="true" Mask="false">plex</Config>
+  <Config Name="SERVER_URL" Target="SERVER_URL" Default="" Mode="" Description="Address of the media server as seen from this container, e.g. http://192.168.1.10:32400 for Plex or http://192.168.1.10:8096 for Jellyfin/Emby. On Unraid, use the server IP and the published port" Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="SERVER_TOKEN" Target="SERVER_TOKEN" Default="" Mode="" Description="Plex token, or Jellyfin/Emby API key" Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="PREFIXES (DELETE IF NOT USED)" Target="PREFIXES" Default="" Mode="" Description="Path equivalences SERVER_PATH=PATH_HERE separated by ; , e.g. /data=/media if the media server sees the library as /data and this container sees it as /media. Leave out if both see identical paths (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="SECTIONS (DELETE IF NOT USED)" Target="SECTIONS" Default="" Mode="" Description="Libraries to watch, comma-separated: Plex section IDs (1,4) or Jellyfin/Emby IDs or names (Series,Movies). Default: all (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="IGNORE (DELETE IF NOT USED)" Target="IGNORE" Default="" Mode="" Description="Patterns to ignore, separated by ; , matched against the full path, e.g. */incomplete/*;*/To sort/* (DELETE IF NOT USED)" Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
+  <Config Name="Media library" Target="/media" Default="/mnt/user/media" Mode="ro" Description="REQUIRED: your media library, read-only. It must be the same library the media server reads. If the server sees it under a different path, either change the container path to match it or translate with PREFIXES" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/media</Config>
+</Container>
