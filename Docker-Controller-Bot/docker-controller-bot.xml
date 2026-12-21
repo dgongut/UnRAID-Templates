@@ -23,7 +23,6 @@
   <Requires/>
   <Config Name="TELEGRAM_TOKEN" Target="TELEGRAM_TOKEN" Default="" Mode="" Description="Token of your Telegram bot, created with BotFather" Type="Variable" Display="always" Required="true" Mask="true"/>
   <Config Name="TELEGRAM_ADMIN" Target="TELEGRAM_ADMIN" Default="" Mode="" Description="Your Telegram user ID (admin). Comma-separated list for several admins" Type="Variable" Display="always" Required="true" Mask="false"/>
-  <Config Name="TZ" Target="TZ" Default="Europe/Madrid" Mode="" Description="Time zone, e.g. Europe/Madrid" Type="Variable" Display="always" Required="false" Mask="false">Europe/Madrid</Config>
   <Config Name="TELEGRAM_GROUP (DELETE IF NOT USED)" Target="TELEGRAM_GROUP" Default="" Mode="" Description="Telegram group/supergroup chat ID where the bot will work instead of the private chat (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="TELEGRAM_THREAD (DELETE IF NOT USED)" Target="TELEGRAM_THREAD" Default="" Mode="" Description="Topic/thread ID inside a supergroup, to be used with TELEGRAM_GROUP (DELETE IF NOT USED)" Type="Variable" Display="always" Required="false" Mask="false"/>
   <Config Name="TELEMETRY (DELETE IF NOT USED)" Target="TELEMETRY" Default="" Mode="" Description="Set to false to turn anonymous usage statistics off without going through /settings (DELETE IF NOT USED)" Type="Variable" Display="advanced-hide" Required="false" Mask="false"/>
