@@ -7,12 +7,12 @@
   <MyIP/>
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
-  <Support/>
+  <Support>https://github.com/dgongut/wakebot/issues</Support>
   <Project>https://github.com/dgongut/wakebot</Project>
   <Overview>Telegram Bot - Wake up your devices via Wake on LAN</Overview>
   <Category>Tools:</Category>
   <WebUI/>
-  <TemplateURL/>
+  <TemplateURL>https://raw.githubusercontent.com/dgongut/UnRAID-Templates/main/WakeBot/wakebot.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/dgongut/pictures/main/WakeBot/WakeBot.png</Icon>
   <ExtraParams>--tty</ExtraParams>
   <PostArgs/>
